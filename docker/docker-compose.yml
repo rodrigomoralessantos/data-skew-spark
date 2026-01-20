@@ -1,0 +1,35 @@
+version: "3.7"
+services:
+  spark-master:
+    build: .
+    container_name: spark-master
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "7077:7077"   # porta do master
+      - "8080:8080"   # UI do master
+      - "4040:4040"   # UI dos jobs
+    volumes:
+      - ../:/opt/data-skew-spark
+
+  spark-worker-1:
+    build: .
+    container_name: spark-worker-1
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    ports:
+      - "8081:8081"
+    volumes:
+      - ../:/opt/data-skew-spark
+
+  spark-worker-2:
+    build: .
+    container_name: spark-worker-2
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    ports:
+      - "8082:8081"
+    volumes:
+      - ../:/opt/data-skew-spark

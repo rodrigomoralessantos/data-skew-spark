@@ -1,0 +1,9 @@
+# Biblioteca principal do Spark para Python
+pyspark==3.5.0
+
+# Facilita encontrar a instalação do Spark em ambientes locais (opcional)
+findspark==2.0.1
+
+# Bibliotecas auxiliares para análise e inspeção
+pandas==2.2.0
+numpy==1.26.4
